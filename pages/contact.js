@@ -3,7 +3,7 @@ import { useState } from 'react';
 import SiteHeader from '../components/SiteHeader';
 import styles from '../styles/contact.module.css';
 
-const studioEmail = 'elevatedesignstudiol1@gmail.com';
+const studioEmail = 'elevatedesignstudio11@gmail.com';
 const studioWhatsApp = '917639992021';
 const studioPhones = [
   { display: '+91 76399 92021', link: 'tel:+917639992021' },
@@ -74,10 +74,16 @@ export default function Contact() {
     const phone = String(formData.get('phone') || '').trim();
     const message = String(formData.get('message') || '').trim();
     const details = `Hello Elevate Design Studio,\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nProject Details:\n${message}`;
-    const deliveryWindow = window.open('about:blank', '_blank');
+    const destination = sendChannel === 'whatsapp'
+      ? `https://wa.me/${studioWhatsApp}?text=${encodeURIComponent(details)}`
+      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(studioEmail)}&su=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(details)}`;
+    const deliveryWindow = window.open(destination, '_blank');
     if (deliveryWindow) deliveryWindow.opener = null;
+    else window.location.assign(destination);
+
     setIsSubmitting(true);
     setFormError('');
+    setSubmitted(true);
 
     try {
       const response = await fetch('/api/contact-submissions', {
@@ -87,16 +93,11 @@ export default function Contact() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Unable to save your enquiry. Please try again.');
-
-      const destination = sendChannel === 'whatsapp'
-        ? `https://wa.me/${studioWhatsApp}?text=${encodeURIComponent(details)}`
-        : `mailto:${studioEmail}?subject=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(details)}`;
-      if (deliveryWindow) deliveryWindow.location.href = destination;
-      else window.location.href = destination;
-      setSubmitted(true);
+      if (result.storageWarning) {
+        setFormError(`Your message was opened, but the enquiry could not be saved: ${result.storageWarning}`);
+      }
     } catch (error) {
-      if (deliveryWindow) deliveryWindow.close();
-      setFormError(error.message || 'Unable to save your enquiry. Please try again.');
+      setFormError(`Your message was opened, but the enquiry could not be saved: ${error.message || 'Please try again.'}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -261,7 +262,7 @@ export default function Contact() {
                   <p className={styles.status} role="status">
                     {sendChannel === 'whatsapp'
                       ? 'WhatsApp is opening with your enquiry details.'
-                      : 'Your email app is opening with the enquiry details.'}
+                      : 'Gmail is opening with your enquiry details.'}
                   </p>
                 )}
               </form>

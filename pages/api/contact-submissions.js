@@ -38,6 +38,10 @@ export default async function handler(request, response) {
     return response.status(201).json({ message: 'Your enquiry has been received.', submission: { id: submission.id } });
   } catch (error) {
     console.error('Contact enquiry API error:', error.message);
-    return response.status(503).json({ error: error.message || 'Contact enquiries are unavailable.' });
+    return response.status(202).json({
+      message: 'Your enquiry could not be stored, but it is ready to send.',
+      storageWarning: error.message || 'Contact enquiry storage is unavailable.',
+      submission: { id: submission.id },
+    });
   }
 }
