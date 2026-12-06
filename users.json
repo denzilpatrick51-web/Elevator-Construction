@@ -1,0 +1,18 @@
+[
+  {
+    "id": "7f9590f8-043c-466a-a5f0-962e1b4dc333",
+    "fullName": "denzil",
+    "email": "denzilpatrick51@gmail.com",
+    "passwordHash": "scrypt$98JgqQEr214CJu4-8n-y7A$P028U_sYMwepS2JejpMHZmsYU-qPuH4L3Jh7g7GJbyILzTk6DyEpumNnr8vaMWQjAJfkIQI25tIe7lGHJThrvQ",
+    "role": "user",
+    "createdAt": "2026-11-28T04:04:09.624Z"
+  },
+  {
+    "id": "bf4a8bd3-f055-457f-b664-262f466b4666",
+    "fullName": "denzil",
+    "email": "denzilpatrick47@gmail.com",
+    "passwordHash": "scrypt$U6kyPNazzOWMUloOp-4uRw$NjtPLQLznzAHXU7WKf21pxAExurgXwEVHx4JzLmK4b-bZsHy63jZTn7YhbEweXWRt7cAxPEhoEUD1ZU7tU3CGQ",
+    "role": "user",
+    "createdAt": "2026-12-04T17:51:44.888Z"
+  }
+]

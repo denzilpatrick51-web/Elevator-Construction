@@ -1,0 +1,508 @@
+.krithika-portfolio {
+  --pf-gold: #d9b26f;
+  --pf-ink: #eee3cd;
+  --pf-muted: #c8c0b5;
+  --pf-paper: #14110e;
+  --pf-surface: #211b15;
+  --pf-line: rgba(217, 178, 111, 0.24);
+  width: 100%;
+  color: var(--pf-ink);
+  font: 400 16px/1.65 var(--font-manrope), system-ui, sans-serif;
+}
+
+.krithika-portfolio *,
+.krithika-portfolio *::before,
+.krithika-portfolio *::after {
+  box-sizing: border-box;
+}
+
+.krithika-portfolio h1,
+.krithika-portfolio h2,
+.krithika-portfolio h3 {
+  margin: 0;
+  color: inherit;
+  font-weight: 400 !important;
+  line-height: 1.02;
+}
+
+.krithika-portfolio h2 {
+  font-size: clamp(2.6rem, 8vw, 7rem);
+}
+
+.krithika-portfolio h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.krithika-portfolio p {
+  margin-top: 0;
+  color: inherit;
+}
+
+.krithika-portfolio .pf-progress {
+  position: fixed;
+  z-index: 80;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--pf-gold);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+.krithika-portfolio .pf-panel {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(1.5rem, 6vw, 6rem);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(210, 178, 116, 0.045), transparent 40%),
+    var(--pf-paper);
+  color: var(--pf-ink);
+}
+
+.krithika-portfolio[data-animate] .pf-panel {
+  position: sticky;
+  top: var(--stick, 0);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.krithika-portfolio .pf-cover {
+  align-items: center;
+  padding: 2rem 0;
+  background: #100e0c;
+  color: #fff;
+  text-align: center;
+}
+
+.krithika-portfolio .pf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.krithika-portfolio .pf-cover2 {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+.krithika-portfolio .pf-cover2 img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.krithika-portfolio .pf-cover2 > img:first-of-type {
+  filter: brightness(0.52);
+}
+
+.krithika-portfolio .pf-cover2 img.pf-word {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.78)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.42));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.krithika-portfolio .pf-cover2 a {
+  position: absolute;
+  left: 41.1%;
+  top: 91.5%;
+  width: 17.8%;
+  height: 5.7%;
+}
+
+.krithika-portfolio .pf-cover > * {
+  position: relative;
+}
+
+.krithika-portfolio .pf-eyebrow {
+  margin: 0.25rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.krithika-portfolio .pf-eyebrow span {
+  padding: 0 0.25rem;
+}
+
+.krithika-portfolio .pf-cover h1 {
+  color: var(--pf-gold);
+  font-size: clamp(4rem, 15vw, 15rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.krithika-portfolio .pf-cover-line {
+  margin: 0.25rem 1rem;
+  font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.krithika-portfolio .pf-studio {
+  margin: 0.25rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.krithika-portfolio .pf-disciplines {
+  margin: 0.25rem 1rem;
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.15em;
+}
+
+.krithika-portfolio .pf-foot {
+  position: absolute;
+  right: 0;
+  bottom: 1.5rem;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.krithika-portfolio .pf-about {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(210, 178, 116, 0.07), transparent 38%),
+    #08090d;
+}
+
+.krithika-portfolio .pf-about-copy p {
+  max-width: 54ch;
+}
+
+.krithika-portfolio .pf-script {
+  margin: 0.4rem 0 1rem;
+  font-family: var(--font-allura), cursive !important;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.krithika-portfolio .pf-portrait {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+}
+
+.krithika-portfolio .pf-portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 9;
+  border-radius: 999px 999px 0 0;
+  object-fit: cover;
+}
+
+.krithika-portfolio .pf-dot {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-gold);
+  pointer-events: none;
+}
+
+.krithika-portfolio .pf-portrait .pf-dot {
+  top: -8%;
+  right: -14%;
+  width: 72%;
+  border: 2px solid var(--pf-gold);
+  background: transparent;
+  opacity: 0.6;
+}
+
+.krithika-portfolio .pf-professional > .pf-dot {
+  top: 38%;
+  right: -12vw;
+  width: min(34vw, 380px);
+  border: 1px solid rgba(210, 178, 116, 0.24);
+  background: radial-gradient(circle, rgba(210, 178, 116, 0.16), rgba(210, 178, 116, 0.025) 70%);
+}
+
+.krithika-portfolio .pf-professional > *:not(.pf-dot),
+.krithika-portfolio .pf-map > *:not(.pf-dot) {
+  position: relative;
+}
+
+.krithika-portfolio .pf-columns {
+  display: grid;
+  max-width: 1000px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.krithika-portfolio .pf-columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.krithika-portfolio .pf-columns li {
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--pf-line);
+}
+
+.krithika-portfolio .pf-map > .pf-dot {
+  right: -10vw;
+  bottom: -8vw;
+  width: min(40vw, 420px);
+  border: 1px solid rgba(210, 178, 116, 0.24);
+  background: radial-gradient(circle, rgba(210, 178, 116, 0.14), rgba(210, 178, 116, 0.02) 70%);
+}
+
+.krithika-portfolio .pf-filter-label {
+  margin-bottom: 0.75rem;
+  color: var(--pf-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.krithika-portfolio .pf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.krithika-portfolio .pf-filters button {
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(210, 178, 116, 0.48);
+  border-radius: 99px;
+  background: rgba(16, 16, 21, 0.76);
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.krithika-portfolio .pf-filters button[aria-pressed='true'] {
+  border-color: var(--pf-gold);
+  background: var(--pf-gold);
+  color: #101015;
+}
+
+.krithika-portfolio .pf-filters button:hover {
+  color: var(--pf-gold);
+}
+
+.krithika-portfolio .pf-tiles {
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 900px);
+  gap: 0.75rem;
+  margin: 1.6rem auto 1rem;
+}
+
+.krithika-portfolio .pf-tile {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 145px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.85rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 8px;
+  background: linear-gradient(150deg, #2b241c, #4a3b28);
+  color: var(--pf-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.krithika-portfolio .pf-tile[aria-pressed='true'] {
+  border-color: var(--pf-gold);
+  box-shadow: inset 0 0 0 1px var(--pf-gold);
+}
+
+.krithika-portfolio .pf-tile:hover,
+.krithika-portfolio .pf-tile:focus-visible {
+  border-color: var(--pf-gold);
+  box-shadow: inset 0 0 0 1px var(--pf-gold);
+}
+
+.krithika-portfolio .pf-tile b {
+  display: block;
+  font-size: 3.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-family: var(--font-manrope), system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.krithika-portfolio .pf-tile span {
+  display: block;
+  white-space: nowrap;
+}
+
+.krithika-portfolio .pf-count-error {
+  margin: 0.75rem 0 0;
+  color: #f1a49b;
+  font-size: 0.85rem;
+}
+
+.krithika-portfolio .pf-gallery-intro {
+  max-width: 50ch;
+  margin: 1.5rem 0 0;
+  color: var(--pf-muted);
+}
+
+.krithika-portfolio .pf-our-projects-link {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: fit-content;
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--pf-gold);
+  background: var(--pf-gold);
+  color: #101015;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.krithika-portfolio .pf-our-projects-link:hover {
+  transform: translateY(-2px);
+  background: #e2c990;
+}
+
+.krithika-portfolio .pf-contact {
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(210, 178, 116, 0.1), transparent 45%),
+    linear-gradient(145deg, #090a0f, #07080c 68%, #0a0b10);
+  color: var(--pf-ink);
+  text-align: center;
+}
+
+.krithika-portfolio .pf-contact a {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--pf-gold);
+  background: var(--pf-gold);
+  color: #101015;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.krithika-portfolio .pf-contact a:hover {
+  transform: translateY(-2px);
+  background: #e2c990;
+}
+
+.krithika-portfolio .pf-panel.pf-bg {
+  background:
+    linear-gradient(90deg, rgba(14, 11, 9, 0.88), rgba(14, 11, 9, 0.66)),
+    var(--bg) center / cover no-repeat #14110e;
+}
+
+.pf-site-footer {
+  border-top-color: rgba(217, 178, 111, 0.16);
+  background: #100e0c;
+  color: #c8c0b5;
+}
+
+.pf-site-footer p {
+  color: inherit;
+}
+
+.krithika-portfolio a:focus-visible,
+.krithika-portfolio button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.krithika-portfolio[data-animate] [data-reveal] {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.krithika-portfolio[data-animate] [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .krithika-portfolio .pf-about,
+  .krithika-portfolio .pf-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .krithika-portfolio .pf-columns {
+    gap: 0;
+  }
+
+  .krithika-portfolio .pf-tiles {
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .krithika-portfolio .pf-tile {
+    min-height: 125px;
+    padding: 0.65rem;
+  }
+
+  .krithika-portfolio .pf-tile b {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+  }
+
+  .krithika-portfolio .pf-tile span {
+    font-size: 0.72rem;
+  }
+
+  .krithika-portfolio .pf-foot {
+    justify-content: center;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .krithika-portfolio[data-animate] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+}
