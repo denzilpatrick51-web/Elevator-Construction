@@ -33,6 +33,10 @@ function validSignature(buffer, contentType) {
   return false;
 }
 
+function detectMediaType(buffer) {
+  return Object.entries(mediaTypes).find(([contentType]) => validSignature(buffer, contentType)) || [];
+}
+
 function isAdmin(request, response) {
   if (isAdminRequest(request)) return true;
   response.status(401).json({ error: 'Administrator sign-in is required.' });
@@ -57,11 +61,14 @@ export default async function handler(request, response) {
       }
 
       const buffer = await readRequest(request, mediaType.maximum);
-      if (!validSignature(buffer, contentType)) return response.status(415).json({ error: 'The file contents do not match the selected media format.' });
+      const [detectedContentType, detectedMediaType] = detectMediaType(buffer);
+      if (!detectedMediaType || detectedMediaType.kind !== kind) {
+        return response.status(415).json({ error: 'This file is not a supported image or video. Choose a valid JPG, PNG, WebP, MP4, or WebM file.' });
+      }
       const media = await uploadProjectMedia({
         buffer,
-        contentType,
-        extension: mediaType.extension,
+        contentType: detectedContentType,
+        extension: detectedMediaType.extension,
         projectId,
         service,
         portfolioCategory: isPortfolioUpload ? portfolioCategory : undefined,
