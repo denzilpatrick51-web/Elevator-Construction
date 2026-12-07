@@ -6,9 +6,9 @@ import { serviceNames } from '../../lib/services';
 export const config = { api: { bodyParser: false } };
 
 const mediaTypes = {
-  'image/jpeg': { extension: '.jpg', maximum: 15 * 1024 * 1024, kind: 'image' },
-  'image/png': { extension: '.png', maximum: 15 * 1024 * 1024, kind: 'image' },
-  'image/webp': { extension: '.webp', maximum: 15 * 1024 * 1024, kind: 'image' },
+  'image/jpeg': { extension: '.jpg', maximum: 10 * 1024 * 1024, kind: 'image' },
+  'image/png': { extension: '.png', maximum: 10 * 1024 * 1024, kind: 'image' },
+  'image/webp': { extension: '.webp', maximum: 10 * 1024 * 1024, kind: 'image' },
   'video/mp4': { extension: '.mp4', maximum: 100 * 1024 * 1024, kind: 'video' },
   'video/webm': { extension: '.webm', maximum: 100 * 1024 * 1024, kind: 'video' },
 };

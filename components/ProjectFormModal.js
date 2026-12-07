@@ -4,7 +4,7 @@ import { getServiceName, serviceCatalog } from '../lib/services';
 
 const imageFormats = ['image/jpeg', 'image/png', 'image/webp'];
 const videoFormats = ['video/mp4', 'video/webm'];
-const imageLimit = 15 * 1024 * 1024;
+const imageLimit = 10 * 1024 * 1024;
 const videoLimit = 100 * 1024 * 1024;
 const isValidVideoUrl = (value) => !value.trim()
   || /^https:\/\/.+\.(?:mp4|webm)(?:[?#].*)?$/i.test(value.trim())
@@ -230,9 +230,9 @@ export default function ProjectFormModal({ service, project, portfolio = false, 
             <span className="admin-form-label">Project images</span>
             <label className="button secondary project-upload-button">
               Upload images
-              <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={addImageFiles} />
+              <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple onChange={addImageFiles} />
             </label>
-            <p className="project-form-hint">JPG, PNG, or WebP. Up to 15 MB each.</p>
+            <p className="project-form-hint">JPG, JPEG, PNG, or WebP. Up to 10 MB each.</p>
             {(imageUrls.length > 0 || imageFiles.length > 0) && (
               <div className="project-media-preview-grid">
                 {imageUrls.map((url, index) => (
