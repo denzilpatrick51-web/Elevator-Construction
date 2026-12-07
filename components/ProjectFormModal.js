@@ -6,6 +6,9 @@ const imageFormats = ['image/jpeg', 'image/png', 'image/webp'];
 const videoFormats = ['video/mp4', 'video/webm'];
 const imageLimit = 15 * 1024 * 1024;
 const videoLimit = 100 * 1024 * 1024;
+const isValidVideoUrl = (value) => !value.trim()
+  || /^https:\/\/.+\.(?:mp4|webm)(?:[?#].*)?$/i.test(value.trim())
+  || /^\/api\/project-media\/.+\.(?:mp4|webm)$/i.test(value.trim());
 
 export default function ProjectFormModal({ service, project, portfolio = false, portfolioCategory = '', onClose, onSaved }) {
   const [title, setTitle] = useState(project?.title || '');
@@ -23,6 +26,18 @@ export default function ProjectFormModal({ service, project, portfolio = false, 
   const [error, setError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const previewUrls = useRef(new Set());
+  const hasValidYear = !year || (Number.isInteger(Number(year)) && Number(year) >= 1900 && Number(year) <= 2100);
+  const canSubmit = Boolean(
+    title.trim()
+    && shortDescription.trim()
+    && description.trim()
+    && imageUrls.length + imageFiles.length > 0
+    && imageUrls.length + imageFiles.length <= 30
+    && (!portfolio || portfolioCategories.includes(selectedCategory))
+    && (portfolio || serviceCatalog.some((item) => item.name === selectedService))
+    && hasValidYear
+    && isValidVideoUrl(videoUrl),
+  );
 
   useEffect(() => () => {
     previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
@@ -102,7 +117,7 @@ export default function ProjectFormModal({ service, project, portfolio = false, 
       setError('Add at least one project image.');
       return;
     }
-    if (videoUrl.trim() && !/^https:\/\/.+\.(?:mp4|webm)(?:[?#].*)?$/i.test(videoUrl.trim()) && !/^\/api\/project-media\/.+\.(?:mp4|webm)$/i.test(videoUrl.trim())) {
+    if (!isValidVideoUrl(videoUrl)) {
       setError('Use a direct HTTPS MP4 or WebM video URL.');
       return;
     }
@@ -253,8 +268,9 @@ export default function ProjectFormModal({ service, project, portfolio = false, 
           </div>
 
           {error && <p className="form-error" role="alert">{error}</p>}
+          <p className="project-form-hint">Required: category, title, short and full descriptions, and at least one image. Location, year, and video are optional.</p>
           <div className="project-form-actions">
-            <button className="button primary" type="submit" disabled={isSaving}>{isSaving ? 'Saving project…' : project ? 'Save Changes' : 'Save & Publish Project'}</button>
+            <button className="button primary" type="submit" disabled={isSaving || !canSubmit}>{isSaving ? 'Saving project…' : project ? 'Save Changes' : 'Save & Publish Project'}</button>
             <button className="button secondary" type="button" onClick={onClose} disabled={isSaving}>Cancel</button>
           </div>
         </form>
