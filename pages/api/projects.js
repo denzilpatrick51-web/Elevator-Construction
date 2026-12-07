@@ -95,7 +95,8 @@ export default async function handler(request, response) {
     }
     return response.status(request.method === 'POST' ? 201 : 200).json({ project: saved, cleanupWarning });
   } catch (error) {
-    console.error('Project API error:', error.message);
-    return response.status(503).json({ error: error.message || 'Project storage is unavailable.' });
+    const details = error instanceof Error ? error.message : 'Unknown project storage error.';
+    console.error('Project API error:', details.slice(0, 500));
+    return response.status(503).json({ error: 'Projects are temporarily unavailable.' });
   }
 }
